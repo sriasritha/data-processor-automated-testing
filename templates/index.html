@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Data Processor & Automated Testing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-database"></i> DataProcessor Pro</div>
+    <div class="nav-links">
+      <a href="/" class="active"><i class="fas fa-home"></i> Home</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1><i class="fas fa-cogs"></i> Data Processor & Automated Testing</h1>
+      <p>Upload a CSV file — we'll process it, analyse it, and run 10 automated quality checks instantly.</p>
+    </div>
+  </section>
+
+  <!-- UPLOAD CARD -->
+  <section class="upload-section">
+    <div class="card upload-card">
+      <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+      <h2>Upload Your CSV File</h2>
+      <p>Supported format: <strong>.csv</strong> files only</p>
+
+      <div class="drop-zone" id="dropZone">
+        <i class="fas fa-file-csv"></i>
+        <p>Drag & drop your CSV here or</p>
+        <label for="fileInput" class="btn btn-primary">
+          <i class="fas fa-folder-open"></i> Browse File
+        </label>
+        <input type="file" id="fileInput" accept=".csv" hidden/>
+        <p id="fileName" class="file-name">No file selected</p>
+      </div>
+
+      <button class="btn btn-upload" id="uploadBtn" disabled>
+        <i class="fas fa-play"></i> Process & Test
+      </button>
+
+      <!-- Loading -->
+      <div class="loader hidden" id="loader">
+        <div class="spinner"></div>
+        <p>Processing your data...</p>
+      </div>
+
+      <!-- Error -->
+      <div class="alert alert-error hidden" id="errorBox"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-section">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <i class="fas fa-upload"></i>
+        <h3>Upload CSV</h3>
+        <p>Select any CSV data file from your computer.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <i class="fas fa-cogs"></i>
+        <h3>Process Data</h3>
+        <p>Pandas reads and analyses your data instantly.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <i class="fas fa-vial"></i>
+        <h3>Run 10 Tests</h3>
+        <p>Automated quality checks run on your dataset.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <i class="fas fa-chart-bar"></i>
+        <h3>View Report</h3>
+        <p>See results, charts, and a full test report.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKS LIST -->
+  <section class="checks-section">
+    <div class="card">
+      <h2><i class="fas fa-clipboard-check"></i> Automated Checks Performed</h2>
+      <div class="checks-grid">
+        <div class="check-item"><i class="fas fa-check-circle"></i> Dataset Not Empty</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> No Fully Empty Columns</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> Missing Values &lt; 20%</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> No Duplicate Rows</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> Clean Column Names</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> No Negative Values</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> Consistent Data Types</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> Has Numeric Columns</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> Sufficient Data Rows</div>
+        <div class="check-item"><i class="fas fa-check-circle"></i> No Constant Columns</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 Data Processor & Automated Testing Tool | Built with Python Flask + Pandas + Pytest</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Results | DataProcessor Pro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-database"></i> DataProcessor Pro</div>
+    <div class="nav-links">
+      <a href="/"><i class="fas fa-home"></i> Home</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero small-hero">
+    <div class="hero-content">
+      <h1><i class="fas fa-chart-bar"></i> Analysis Results</h1>
+      <p id="heroSubtitle">Processing complete. See your data report below.</p>
+    </div>
+  </section>
+
+  <!-- FILE INFO -->
+  <section class="results-section">
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card blue"><i class="fas fa-file-csv"></i><div><h2 id="statFilename">—</h2><p>File Name</p></div></div>
+      <div class="stat-card green"><i class="fas fa-table"></i><div><h2 id="statRows">—</h2><p>Total Rows</p></div></div>
+      <div class="stat-card orange"><i class="fas fa-columns"></i><div><h2 id="statCols">—</h2><p>Columns</p></div></div>
+      <div class="stat-card red"><i class="fas fa-vial"></i><div><h2 id="statPass">—</h2><p>Tests Passed</p></div></div>
+    </div>
+  </section>
+
+  <!-- TEST RESULTS -->
+  <section class="results-section">
+    <div class="card">
+      <h2><i class="fas fa-clipboard-list"></i> Automated Test Report</h2>
+      <div class="test-score-bar">
+        <div class="score-label">Overall Score: <span id="scoreText">0/10</span></div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="test-grid" id="testGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="results-section charts-row">
+    <div class="card chart-card">
+      <h3><i class="fas fa-chart-pie"></i> Test Pass / Fail</h3>
+      <canvas id="pieChart" height="260"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h3><i class="fas fa-chart-bar"></i> Missing Values per Column</h3>
+      <canvas id="nullChart" height="260"></canvas>
+    </div>
+  </section>
+
+  <!-- SUMMARY STATS -->
+  <section class="results-section" id="summarySection" style="display:none">
+    <div class="card">
+      <h2><i class="fas fa-calculator"></i> Numeric Column Statistics</h2>
+      <div class="table-wrapper">
+        <table id="summaryTable">
+          <thead>
+            <tr><th>Column</th><th>Mean</th><th>Min</th><th>Max</th><th>Null Count</th></tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA PREVIEW -->
+  <section class="results-section" id="previewSection" style="display:none">
+    <div class="card">
+      <h2><i class="fas fa-eye"></i> Data Preview (First 10 Rows)</h2>
+      <div class="table-wrapper">
+        <table id="previewTable">
+          <thead id="previewHead"></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK BUTTON -->
+  <div style="text-align:center; margin: 2rem 0;">
+    <a href="/" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Process Another File</a>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2024 Data Processor & Automated Testing Tool</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+</body>
+</html>
